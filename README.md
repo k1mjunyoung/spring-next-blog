@@ -1,4 +1,4 @@
-# kimjunyoung.com
+# spring-next-blog
 
 > [한국어 문서 (Korean)](README.kr.md)
 
