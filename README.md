@@ -2,7 +2,7 @@
 
 > [한국어 문서 (Korean)](README.kr.md)
 
-Korean personal blog. A monorepo with a Next.js frontend and a Spring Boot backend (backend migration in progress).
+Korean personal blog built with a Next.js frontend and a Spring Boot backend. It ran kimjunyoung.com until December 2026.
 
 ## Repository Structure
 
@@ -19,7 +19,7 @@ supabase/  # Database migrations
 - **Framework**: Next.js 15 (App Router) + React 19 + TypeScript
 - **Styling**: TailwindCSS v4 (`@theme` CSS variables)
 - **Markdown**: `gray-matter` + `unified` pipeline (`rehype-starry-night` code highlighting)
-- **Data**: Supabase
+- **Data**: Spring Boot API (reads Supabase directly when `USE_SUPABASE=true`)
 - **Search**: `⌘K` / `/` search palette over `public/search-ko.json` (generated at prebuild)
 - **Deployment**: Vercel
 
@@ -27,6 +27,8 @@ supabase/  # Database migrations
 
 - Spring Boot 4.0.9, Java 17, Gradle
 - Spring Web MVC, Data JPA, Validation, PostgreSQL
+- springdoc OpenAPI (`/swagger-ui.html`)
+- **Deployment**: Docker Compose
 
 ## Install & Run
 
@@ -60,7 +62,7 @@ cd server
 ./gradlew bootRun
 ```
 
-The database connection is not configured yet, so `bootRun` will not start until the datasource settings are added.
+Before `bootRun`, create `server/.env` from `server/.env.example` with the database connection and the write API key (`API_KEY`). Tables are not created automatically, so they must already exist in the database.
 
 ## Deploy to Vercel
 
@@ -68,7 +70,7 @@ Connect the GitHub repository to Vercel and set **Root Directory** to `client`. 
 
 ## Posts
 
-Posts are fetched from Supabase at runtime. Moving post access behind the Spring Boot API is in progress.
+Posts are read, created, updated, and deleted through the Spring Boot API (`/api/posts`). Creating, updating, and deleting require an API key.
 
 ## License
 

@@ -1,8 +1,8 @@
-# kimjunyoung.com
+# spring-next-blog
 
 > [English Documentation](README.md)
 
-한국어 개인 블로그입니다. Next.js 프론트엔드와 Spring Boot 백엔드로 구성된 모노레포이며, 백엔드 이전을 진행 중입니다.
+Next.js 프론트엔드와 Spring Boot 백엔드로 만든 한국어 개인 블로그입니다. 2026년 12월까지 kimjunyoung.com에 사용했습니다.
 
 ## 저장소 구조
 
@@ -19,7 +19,7 @@ supabase/  # DB 마이그레이션
 - **프레임워크**: Next.js 15 (App Router) + React 19 + TypeScript
 - **스타일**: TailwindCSS v4 (`@theme` CSS 변수)
 - **마크다운**: `gray-matter` + `unified` 파이프라인 (`rehype-starry-night` 코드 하이라이트)
-- **데이터**: Supabase
+- **데이터**: Spring Boot API (`USE_SUPABASE=true`이면 Supabase 직접 조회)
 - **검색**: `⌘K` / `/` 검색 팔레트 + `public/search-ko.json` (prebuild 시 자동 생성)
 - **배포**: Vercel
 
@@ -27,6 +27,8 @@ supabase/  # DB 마이그레이션
 
 - Spring Boot 4.0.9, Java 17, Gradle
 - Spring Web MVC, Data JPA, Validation, PostgreSQL
+- springdoc OpenAPI (`/swagger-ui.html`)
+- **배포**: Docker Compose
 
 ## 설치 및 실행
 
@@ -60,7 +62,7 @@ cd server
 ./gradlew bootRun
 ```
 
-아직 DB 연결 설정이 없어서, datasource 설정을 추가하기 전에는 `bootRun`이 시작되지 않습니다.
+`server/.env.example`을 참고해 `server/.env`에 DB 연결 정보와 쓰기 API 인증 키(`API_KEY`)를 넣어야 `bootRun`이 시작됩니다. 테이블은 자동으로 만들지 않으므로 DB에 미리 있어야 합니다.
 
 ## Vercel 배포
 
@@ -68,7 +70,7 @@ GitHub 저장소를 Vercel에 연결하고 **Root Directory**를 `client`로 지
 
 ## 포스트
 
-포스트는 런타임에 Supabase를 통해 불러옵니다. 포스트 조회를 Spring Boot API 경유로 바꾸는 작업이 진행 중입니다.
+포스트는 Spring Boot API(`/api/posts`)로 조회, 작성, 수정, 삭제합니다. 작성, 수정, 삭제에는 API 키가 필요합니다.
 
 ## 라이선스
 
