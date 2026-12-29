@@ -6,16 +6,16 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ```
 client/    # Next.js 15 프론트엔드 (모든 npm 명령은 여기서 실행)
-server/    # Spring Boot 백엔드 (Gradle, 이전 작업 진행 중)
+server/    # Spring Boot 백엔드 (Gradle)
 supabase/  # DB 마이그레이션 SQL
 ko/        # 예전 마크다운 포스트 원본 (현재 코드에서는 사용하지 않음)
 ```
 
-포스트 데이터는 `client`가 `server`(Spring Boot) API(`/api/posts`)로 조회한다. DB는 독립 Postgres(`server/.env`의 `DB_URL`)이고 Supabase는 더 이상 조회하지 않는다 (`feature/server` 브랜치에서 전환, 아직 main 미반영).
+포스트 데이터는 `client`가 `server`(Spring Boot) API(`/api/posts`)로 조회한다. DB는 독립 Postgres(`server/.env`의 `DB_URL`)이고 Supabase는 더 이상 조회하지 않는다.
 
 ## 작업 방식
 
-- **`server/`(Spring Boot) 코드는 사용자가 직접 작성한다.** Claude는 `server/` 파일을 만들거나 고치지 말고, 해야 할 일과 방법(순서, 설정, 예시 코드)만 설명한다. 사용자가 명시적으로 부탁할 때만 예외
+- **`server/`(Spring Boot)의 정책은 사용자가 정한다.** 기본은 사용자가 직접 작성하고, 요청받은 기능만 Claude가 작성한다. 작성한 API는 실제 요청을 보내 확인한다
 - 백엔드 작업 기준은 Obsidian 이슈 #33(백엔드 API 개발), #36(Spring Boot 이전)
 
 ## 기술 스택

@@ -4,6 +4,10 @@
 
 Next.js 프론트엔드와 Spring Boot 백엔드로 만든 한국어 개인 블로그입니다. 2026년 12월까지 kimjunyoung.com에 사용했습니다.
 
+## 저장소의 시작
+
+2026년 2월 공개 저장소 [remote-in-japan](https://github.com/remote-jp/remote-in-japan)을 가져와 시작했고, 2026년 5월 Next.js로 다시 만들었습니다. 커밋 이력이 남아 있어 GitHub 기여자에는 원본 저장소 작성자도 함께 표시됩니다.
+
 ## 저장소 구조
 
 ```

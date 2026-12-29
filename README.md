@@ -4,6 +4,10 @@
 
 Korean personal blog built with a Next.js frontend and a Spring Boot backend. It ran kimjunyoung.com until December 2026.
 
+## Origin
+
+This repository started from the public repository [remote-in-japan](https://github.com/remote-jp/remote-in-japan) in February 2026 and was rebuilt with Next.js in May 2026. Its commit history is kept, so GitHub also lists the original authors as contributors.
+
 ## Repository Structure
 
 ```
